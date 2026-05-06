@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Clinical Palette ────────────────────────────── */
+  --color-clinical-50:  #f0f7ff;
+  --color-clinical-100: #e0efff;
+  --color-clinical-200: #b9deff;
+  --color-clinical-300: #7cc4ff;
+  --color-clinical-400: #36a3ff;
+  --color-clinical-500: #0c80f2;
+  --color-clinical-600: #0066d6;
+  --color-clinical-700: #0052ab;
+  --color-clinical-800: #054690;
+  --color-clinical-900: #0a3c77;
+
+  --color-cobalt-50: #eff6ff;
+  --color-cobalt-100: #dbeafe;
+  --color-cobalt-200: #bfdbfe;
+  --color-cobalt-300: #93c5fd;
+  --color-cobalt-400: #60a5fa;
+  --color-cobalt-500: #3b82f6;
+  --color-cobalt-600: #2563eb;
+  --color-cobalt-700: #1d4ed8;
+  --color-cobalt-800: #1e40af;
+  --color-cobalt-900: #1e3a8a;
+
+  /* ── Surfaces ────────────────────────────────────── */
+  --color-surface:     #ffffff;
+  --color-surface-dim: #f8fafc;
+  --color-border:      #e8edf2;
+  --color-border-soft: #f1f5f9;
+
+  /* ── Typography ──────────────────────────────────── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* ── Shadows ─────────────────────────────────────── */
+  --shadow-xs:       0 1px 2px rgba(0,0,0,0.03);
+  --shadow-card:     0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  --shadow-elevated: 0 4px 12px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.03);
+  --shadow-dropdown: 0 12px 32px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04);
+  --shadow-modal:    0 24px 48px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+  --shadow-glow:     0 0 20px rgba(37,99,235,0.12);
+
+  /* ── Animations ──────────────────────────────────── */
+  --animate-fade-in:   fade-in 0.25s ease-out;
+  --animate-slide-in:  slide-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-up:  slide-up 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-scale-in:  scale-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-float:     float 6s ease-in-out infinite;
+}
+
+/* ── Keyframes ───────────────────────────────────── */
+@keyframes fade-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in  { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-up  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scale-in  { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes float     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ── Reset & Base ────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+body {
+  background: #f4f7fb;
+  color: #1a2332;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar — Ultra thin ──────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d9e6; border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: #a8b5c8; }
+
+/* ── Glass Effect ────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+}
+
+/* ── Gradient Accent ─────────────────────────────── */
+.gradient-brand {
+  background: linear-gradient(135deg, #2563eb 0%, #0c80f2 50%, #36a3ff 100%);
+}
+
+/* ── Table Row Hover ─────────────────────────────── */
+.row-hover {
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.row-hover:hover {
+  background-color: rgba(240, 247, 255, 0.6);
+}
+
+/* ── Status Badge Base ───────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ── Zoom on hover ───────────────────────────────── */
+.hover-zoom {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.hover-zoom:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-elevated);
+}
+
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ── Page Entry Animation ────────────────────────── */
+main > * {
+  animation: slide-up 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Focus Ring ──────────────────────────────────── */
+.focus-ring:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ── Selection ───────────────────────────────────── */
+::selection {
+  background: rgba(37, 99, 235, 0.15);
+  color: #0a3c77;
+}
